@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Encriptador.ViewModel"
+             x:Class="Encriptador.MainPage">
+
+    <ContentPage.BindingContext>
+        <local:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <Label Text="Encriptador" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold" />
+
+        <Entry Placeholder="Escribir mensaje aquí..." 
+               Text="{Binding Input}" />
+
+        <Button Text="Codificar" 
+                Command="{Binding EncriptarCommand}" 
+                BackgroundColor="#2196F3" />
+
+        <Button Text="Descodificar" 
+                Command="{Binding DesencriptarCommand}" 
+                BackgroundColor="#4CAF50" />
+
+        <Button Text="Ver Matriz" 
+                Command="{Binding MostrarMatrizCommand}" 
+                BackgroundColor="#607D8B" />
+
+        <Label Text="Salida:" FontAttributes="Bold" Margin="0,10,0,0" />
+
+        <Border BackgroundColor="#F0F0F0">
+            <Label Text="{Binding Resultado}" LineBreakMode="WordWrap" FontSize="18" />
+        </Border>
+    </VerticalStackLayout>
+
+</ContentPage>
